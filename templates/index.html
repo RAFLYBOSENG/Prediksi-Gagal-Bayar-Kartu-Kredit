@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Gagal Bayar Kartu Kredit</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Prediksi Risiko Gagal Bayar Kartu Kredit</h1>
+        <p class="text-center text-light-50 mb-4" style="opacity:.9">Wawasan risiko yang cepat dan akurat untuk keputusan kredit yang percaya diri.</p>
+        <div class="position-absolute top-0 end-0 mt-3 me-3">
+            <a href="/metrics" class="btn btn-outline-secondary btn-eval">
+                Lihat Evaluasi Model
+            </a>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h3 class="mb-0">Data Nasabah</h3>
+                        <p class="mb-0">Masukkan informasi utama untuk evaluasi risiko gagal bayar</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/predict" method="POST">
+                            <div class="row">
+                                <!-- Informasi Demografis -->
+                                <div class="col-md-6">
+                                    <h5 class="text-primary mb-3">👤 Informasi Demografis</h5>
+                                    
+                                    <div class="mb-3">
+                                        <label for="sex" class="form-label">Jenis Kelamin</label>
+                                        <select class="form-select" id="sex" name="sex" required>
+                                            <option value="">Pilih Jenis Kelamin</option>
+                                            <option value="1">Laki-laki</option>
+                                            <option value="2">Perempuan</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="education" class="form-label">Pendidikan</label>
+                                        <select class="form-select" id="education" name="education" required>
+                                            <option value="">Pilih Pendidikan</option>
+                                            <option value="1">S2/S3 (Pascasarjana)</option>
+                                            <option value="2">S1 (Sarjana)</option>
+                                            <option value="3">SMA/SMK</option>
+                                            <option value="4">Lainnya</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="marriage" class="form-label">Status Pernikahan</label>
+                                        <select class="form-select" id="marriage" name="marriage" required>
+                                            <option value="">Pilih Status</option>
+                                            <option value="1">Menikah</option>
+                                            <option value="2">Belum Menikah</option>
+                                            <option value="3">Lainnya</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="age" class="form-label">Usia</label>
+                                        <input type="number" class="form-control" id="age" name="age" min="20" max="80" required>
+                                    </div>
+                                </div>
+                                
+                                <!-- Informasi Keuangan -->
+                                <div class="col-md-6">
+                                    <h5 class="text-primary mb-3">💰 Informasi Keuangan</h5>
+                                    
+                                    <div class="mb-3">
+                                        <label for="limit_bal" class="form-label">Limit Credit (Rp)</label>
+                                        <input type="number" class="form-control" id="limit_bal" name="limit_bal" min="1000000" max="100000000" step="100000" placeholder="Contoh: 50000000" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="pay_0" class="form-label">Status Pembayaran Bulan Lalu</label>
+                                        <select class="form-select" id="pay_0" name="pay_0" required>
+                                            <option value="">Pilih Status</option>
+                                            <option value="-1">Bayar tepat waktu</option>
+                                            <option value="1">Terlambat 1 bulan</option>
+                                            <option value="2">Terlambat 2 bulan</option>
+                                            <option value="3">Terlambat 3 bulan</option>
+                                            <option value="4">Terlambat 4 bulan</option>
+                                            <option value="5">Terlambat 5 bulan</option>
+                                            <option value="6">Terlambat 6 bulan</option>
+                                            <option value="7">Terlambat 7 bulan</option>
+                                            <option value="8">Terlambat 8 bulan</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="bill_amt1" class="form-label">Jumlah Tagihan Bulan Lalu (Rp)</label>
+                                        <input type="number" class="form-control" id="bill_amt1" name="bill_amt1" step="1000" placeholder="Contoh: 2500000" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="pay_amt1" class="form-label">Jumlah Pembayaran Bulan Lalu (Rp)</label>
+                                        <input type="number" class="form-control" id="pay_amt1" name="pay_amt1" step="1000" placeholder="Contoh: 1500000" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-predict btn-lg">
+                                    Prediksi Risiko Gagal Bayar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
